@@ -1,6 +1,9 @@
 ---
 name: flowtools-description-to-plugin
 description: Convert natural language descriptions into Flow Tools plugin implementations.
+metadata: 
+  version: 0.0.1
+  authors: FlowToolsOrg
 ---
 
 # Description to Plugin Skill
@@ -65,10 +68,13 @@ Map capabilities to permissions:
 
 #### For App Plugins (with UI)
 
+You should use the `@flowtools/ui` package to create the UI components, more details can be found in the `flowtools-ui` skill, and you must read it.
+
 ```tsx
 import { useState } from 'react'
 import { definePlugin, useCapability } from '@flowtools/sdk'
 import { result } from '@flowtools/sdk/result'
+import { Button, TextArea } from '@flowtools/ui'
 import { z } from 'zod'
 
 const inputSchema = z.object({
@@ -99,8 +105,8 @@ export default definePlugin({
       
       return (
         <div>
-          <textarea value={data} onChange={e => setData(e.target.value)} />
-          <button onClick={handleSave}>Save</button>
+          <TextArea value={data} onChange={e => setData(e.target.value)} />
+          <Button onPress={handleSave}>Save</Button>
         </div>
       )
     }

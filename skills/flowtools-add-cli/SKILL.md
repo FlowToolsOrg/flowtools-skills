@@ -1,6 +1,9 @@
 ---
 name: flowtools-add-cli
 description: Transform an existing Flow Tools plugin into a CLI-callable plugin by adding `run()` and `inputSchema`.
+metadata: 
+  version: 0.0.1
+  authors: FlowToolsOrg
 ---
 
 # Add CLI Compatibility Skill
